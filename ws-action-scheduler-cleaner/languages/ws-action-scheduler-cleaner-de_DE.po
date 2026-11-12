@@ -1,9 +1,10 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: WS Action Scheduler Cleaner\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-10-10 12:00+0000\n"
-"PO-Revision-Date: 2025-11-24 18:00+0100\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ws-action-scheduler-cleaner\n"
+"POT-Creation-Date: 2026-11-10T20:25:22+00:00\n"
+"PO-Revision-Date: 2026-11-10 12:00+0000\n"
 "Last-Translator: Marco Brack <mbrack@winning-solutions.de>\n"
 "Language-Team: \n"
 "Language: de_DE\n"
@@ -13,257 +14,390 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.8\n"
 
+#. Plugin Name of the plugin
+#: ws-action-scheduler-cleaner.php includes/class-wsacsc-admin.php:70 includes/class-wsacsc-admin.php:149 includes/class-wsacsc-admin.php:156
 msgid "WS Action Scheduler Cleaner"
 msgstr "WS Action Scheduler Cleaner"
 
-msgid "This tool allows you to clean up the Action Scheduler tables in your WordPress database. Action Scheduler is a library used by many plugins to schedule background tasks."
-msgstr "Dieses Tool ermöglicht es dir, die Action Scheduler-Tabellen in deiner WordPress-Datenbank zu bereinigen. Action Scheduler ist eine Bibliothek, die von vielen Plugins zur Planung von Hintergrundaufgaben verwendet wird."
+#. Description of the plugin
+#: ws-action-scheduler-cleaner.php
+msgid "Suffering from database bloat? Try cleaning up the Action Scheduler tables through an easy-to-understand GUI."
+msgstr "Leidet deine Datenbank unter aufgeblähten Tabellen? Bereinige die Action-Scheduler-Tabellen über eine leicht verständliche Oberfläche."
 
-msgid "Please wait..."
-msgstr "Bitte warte..."
+#. Author of the plugin
+#: ws-action-scheduler-cleaner.php
+msgid "Winning Solutions - Nagel & Mäder GbR"
+msgstr "Winning Solutions - Nagel & Mäder GbR"
 
-msgid "Loading..."
-msgstr "Wird geladen..."
+#. Author URI of the plugin
+#: ws-action-scheduler-cleaner.php
+msgid "https://www.winning-solutions.de"
+msgstr "https://www.winning-solutions.de"
 
-msgid "The Action Scheduler uses two main tables:"
-msgstr "Der Action Scheduler verwendet zwei Haupttabellen:"
-
-msgid "Actions Table: Stores scheduled actions and their statuses."
-msgstr "Aktionstabelle: Speichert geplante Aktionen und deren Status."
-
-msgid "Logs Table: Stores logs of action executions."
-msgstr "Protokolltabelle: Speichert Protokolle von Aktionsausführungen."
-
-msgid "Clearing these tables is generally safe and can improve database performance. However, please note:"
-msgstr "Das Bereinigen dieser Tabellen ist im Allgemeinen sicher und kann die Datenbankleistung verbessern. Bitte beachte jedoch:"
-
-msgid "Clearing can take a while depending on the size of the tables."
-msgstr "Die Bereinigung kann je nach Größe der Tabellen eine Weile dauern."
-
-msgid "Cleared data will be permanently deleted."
-msgstr "Bereinigte Daten werden dauerhaft gelöscht."
-
-msgid "It's recommended to <strong>make a backup</strong> before proceeding."
-msgstr "Es wird empfohlen, vor dem Fortfahren ein <strong>Backup zu erstellen</strong>."
-
-msgid "Clearing completed, failed, or canceled actions usually doesn't affect WordPress functionality."
-msgstr "Das Bereinigen von abgeschlossenen, fehlgeschlagenen oder abgebrochenen Aktionen beeinträchtigt normalerweise nicht die WordPress-Funktionalität."
-
-msgid "For more information, visit the <a href=\"%s\">Action Scheduler admin page</a>."
-msgstr "Weitere Informationen findest du auf der <a href=\"%s\">Action Scheduler-Administrationsseite</a>."
-
-msgid "Current Table Sizes:"
-msgstr "Aktuelle Tabellengrößen:"
-
-msgid "Actions table:"
-msgstr "Aktionstabelle:"
-
-msgid "rows"
-msgstr "Zeilen"
-
-msgid "Logs table:"
-msgstr "Protokolltabelle:"
-
-msgid "Clear Action Statuses"
-msgstr "Aktionsstatus bereinigen"
-
-msgid "Select which action statuses to clear:"
-msgstr "Wähle aus, welche Aktionsstatus bereinigt werden sollen:"
-
-msgid "Select which statuses to remove when clearing manually, when this plugin runs scheduled action cleanup, and (if this plugin’s action cleanup schedule is disabled) which statuses Action Scheduler may delete in the background:"
-msgstr "Wähle aus, welche Status bei manueller Bereinigung, bei der geplanten Aktionsbereinigung dieses Plugins und (wenn der Aktions-Bereinigungszeitplan dieses Plugins deaktiviert ist) bei der Hintergrundbereinigung von Action Scheduler entfernt werden sollen:"
-
-msgid "Complete"
-msgstr "Abgeschlossen"
-
-msgid "Failed"
-msgstr "Fehlgeschlagen"
-
-msgid "Canceled"
-msgstr "Abgebrochen"
-
-msgid "Clear Selected Actions"
-msgstr "Ausgewählte Aktionen bereinigen"
-
-msgid "Clear Logs Table"
-msgstr "Protokolltabelle bereinigen"
-
-msgid "This will clear all entries in the logs table."
-msgstr "Dies wird alle Einträge in der Protokolltabelle löschen."
-
-msgid "Clear Logs"
-msgstr "Protokolle bereinigen"
-
-msgid "Scheduling Options"
-msgstr "Planungsoptionen"
-
-msgid "Set up automatic clearing schedules for selected statuses (set to 0 to clean fully; leave empty to disable automatic clearing):"
-msgstr "Richte automatische Bereinigungspläne für ausgewählte Status ein (auf 0 setzen, um vollständig zu bereinigen; leer lassen, um die automatische Bereinigung zu deaktivieren):"
-
-msgid "Clear logs older than:"
-msgstr "Protokolle bereinigen, die älter sind als:"
-
-msgid "days"
-msgstr "Tage"
-
-msgid "Clear action statuses older than:"
-msgstr "Aktionsstatus bereinigen, die älter sind als:"
-
-msgid "Save Schedule"
-msgstr "Zeitplan speichern"
-
-msgid "Powered by Winning Solutions"
-msgstr "Powered by Winning Solutions"
-
-msgid "Selected actions cleared successfully!"
-msgstr "Ausgewählte Aktionen erfolgreich bereinigt!"
-
-msgid "Logs cleared successfully!"
-msgstr "Protokolle erfolgreich bereinigt!"
-
-msgid "Schedule saved successfully!"
-msgstr "Zeitplan erfolgreich gespeichert!"
-
-msgid "The settings were saved, but the cleanup schedule could not be updated yet. The plugin will retry automatically."
-msgstr "Die Einstellungen wurden gespeichert, aber der Bereinigungszeitplan konnte noch nicht aktualisiert werden. Das Plugin versucht es automatisch erneut."
-
-msgid "Statuses saved successfully!"
-msgstr "Status erfolgreich gespeichert!"
-
+#: includes/class-wsacsc-admin.php:40
 msgid "Settings"
 msgstr "Einstellungen"
 
-msgid "Action Scheduler tables do not exist. Please ensure Action Scheduler is properly installed and activated."
-msgstr "Die Action-Scheduler-Tabellen existieren nicht. Bitte stelle sicher, dass Action Scheduler ordnungsgemäß installiert und aktiviert ist."
+#: includes/class-wsacsc-admin.php:71
+msgid "WS AS Cleaner"
+msgstr "WS AS Cleaner"
 
+#: includes/class-wsacsc-admin.php:118 includes/class-wsacsc-ajax.php:108 includes/class-wsacsc-ajax.php:314
 msgid "Please select at least one status to clear."
 msgstr "Bitte wähle mindestens einen Status zum Bereinigen aus."
 
+#: includes/class-wsacsc-admin.php:119 includes/helpers.php:337
 msgid "Clearing in progress..."
 msgstr "Bereinigung läuft..."
 
+#: includes/class-wsacsc-admin.php:120
+msgid "Please wait..."
+msgstr "Bitte warte..."
+
+#: includes/class-wsacsc-admin.php:121
 msgid "An error occurred. Please try again."
 msgstr "Ein Fehler ist aufgetreten. Bitte versuche es erneut."
 
-msgid "Optimize Tables"
-msgstr "Tabellen optimieren"
+#: includes/class-wsacsc-admin.php:122 includes/class-wsacsc-ajax.php:138
+msgid "Selected actions cleared successfully!"
+msgstr "Ausgewählte Aktionen erfolgreich bereinigt!"
 
-msgid "Optimize the database tables to reclaim unused space and potentially improve performance."
-msgstr "Optimiere die Datenbanktabellen, um ungenutzten Speicherplatz freizugeben und möglicherweise die Leistung zu verbessern."
+#: includes/class-wsacsc-admin.php:123 includes/class-wsacsc-ajax.php:180 includes/class-wsacsc-ajax.php:197
+msgid "Logs cleared successfully!"
+msgstr "Protokolle erfolgreich bereinigt!"
 
-msgid "Optimize Actions Table"
-msgstr "Aktionstabelle optimieren"
+#: includes/class-wsacsc-admin.php:124 includes/class-wsacsc-ajax.php:295
+msgid "Schedule saved successfully!"
+msgstr "Zeitplan erfolgreich gespeichert!"
 
-msgid "Optimize Logs Table"
-msgstr "Protokolltabelle optimieren"
+#: includes/class-wsacsc-admin.php:125 includes/class-wsacsc-ajax.php:319
+msgid "Statuses saved successfully!"
+msgstr "Status erfolgreich gespeichert!"
 
+#: includes/class-wsacsc-admin.php:126
 msgid "Optimizing table..."
 msgstr "Tabelle wird optimiert..."
 
-msgid "%s table optimized successfully!"
-msgstr "%s-Tabelle erfolgreich optimiert!"
+#: includes/class-wsacsc-admin.php:127 includes/class-wsacsc-admin.php:189 includes/class-wsacsc-admin.php:191 includes/class-wsacsc-admin.php:197 includes/class-wsacsc-admin.php:199
+msgid "Loading..."
+msgstr "Wird geladen..."
 
+#: includes/class-wsacsc-admin.php:128 includes/class-wsacsc-ajax.php:382
 msgid "Table optimization failed."
 msgstr "Tabellenoptimierung fehlgeschlagen."
 
-msgid "Table does not exist."
-msgstr "Tabelle existiert nicht."
+#: includes/class-wsacsc-admin.php:129
+msgid "Please fix the highlighted fields before saving."
+msgstr "Bitte korrigiere die markierten Felder vor dem Speichern."
 
-msgid "Invalid table type."
-msgstr "Ungültiger Tabellentyp."
+#: includes/class-wsacsc-admin.php:130 includes/class-wsacsc-admin.php:192
+msgid "Refresh actions table size"
+msgstr "Größe der Aktionstabelle aktualisieren"
 
-msgid "Insufficient permissions."
-msgstr "Unzureichende Berechtigungen."
+#: includes/class-wsacsc-admin.php:131 includes/class-wsacsc-admin.php:200
+msgid "Refresh logs table size"
+msgstr "Größe der Protokolltabelle aktualisieren"
 
+#: includes/class-wsacsc-admin.php:132
+msgid "Retrying…"
+msgstr "Erneuter Versuch…"
+
+#: includes/class-wsacsc-admin.php:150
+msgid "Action Scheduler tables do not exist. Please ensure Action Scheduler is properly installed and activated."
+msgstr "Die Action-Scheduler-Tabellen existieren nicht. Bitte stelle sicher, dass Action Scheduler ordnungsgemäß installiert und aktiviert ist."
+
+#: includes/class-wsacsc-admin.php:159
+msgid "This tool allows you to clean up the Action Scheduler tables in your WordPress database. Action Scheduler is a library used by many plugins to schedule background tasks."
+msgstr "Dieses Tool ermöglicht es dir, die Action Scheduler-Tabellen in deiner WordPress-Datenbank zu bereinigen. Action Scheduler ist eine Bibliothek, die von vielen Plugins zur Planung von Hintergrundaufgaben verwendet wird."
+
+#: includes/class-wsacsc-admin.php:160
+msgid "The Action Scheduler uses two main tables:"
+msgstr "Der Action Scheduler verwendet zwei Haupttabellen:"
+
+#: includes/class-wsacsc-admin.php:162
+msgid "Actions Table: Stores scheduled actions and their statuses."
+msgstr "Aktionstabelle: Speichert geplante Aktionen und deren Status."
+
+#: includes/class-wsacsc-admin.php:163
+msgid "Logs Table: Stores logs of action executions."
+msgstr "Protokolltabelle: Speichert Protokolle von Aktionsausführungen."
+
+#: includes/class-wsacsc-admin.php:165
+msgid "Clearing these tables is generally safe and can improve database performance. However, please note:"
+msgstr "Das Bereinigen dieser Tabellen ist im Allgemeinen sicher und kann die Datenbankleistung verbessern. Bitte beachte jedoch:"
+
+#: includes/class-wsacsc-admin.php:167
+msgid "Clearing can take a while depending on the size of the tables."
+msgstr "Die Bereinigung kann je nach Größe der Tabellen eine Weile dauern."
+
+#: includes/class-wsacsc-admin.php:168
+msgid "Cleared data will be permanently deleted."
+msgstr "Bereinigte Daten werden dauerhaft gelöscht."
+
+#: includes/class-wsacsc-admin.php:169
+msgid "It's recommended to <strong>make a backup</strong> before proceeding."
+msgstr "Es wird empfohlen, vor dem Fortfahren ein <strong>Backup zu erstellen</strong>."
+
+#: includes/class-wsacsc-admin.php:170
+msgid "Clearing completed, failed, or canceled actions usually doesn't affect WordPress functionality."
+msgstr "Das Bereinigen von abgeschlossenen, fehlgeschlagenen oder abgebrochenen Aktionen beeinträchtigt normalerweise nicht die WordPress-Funktionalität."
+
+#. translators: %s: URL to Action Scheduler admin page
+#: includes/class-wsacsc-admin.php:177
+#, php-format
+msgid "For more information, visit the <a href=\"%s\">Action Scheduler admin page</a>."
+msgstr "Weitere Informationen findest du auf der <a href=\"%s\">Action Scheduler-Administrationsseite</a>."
+
+#: includes/class-wsacsc-admin.php:186
+msgid "Current Table Sizes:"
+msgstr "Aktuelle Tabellengrößen:"
+
+#: includes/class-wsacsc-admin.php:188
+msgid "Actions table:"
+msgstr "Aktionstabelle:"
+
+#: includes/class-wsacsc-admin.php:190 includes/class-wsacsc-admin.php:198
+msgid "rows"
+msgstr "Zeilen"
+
+#: includes/class-wsacsc-admin.php:196
+msgid "Logs table:"
+msgstr "Protokolltabelle:"
+
+#: includes/class-wsacsc-admin.php:207
+msgid "Clear Action Statuses"
+msgstr "Aktionsstatus bereinigen"
+
+#: includes/class-wsacsc-admin.php:209
+msgid "Action statuses to clear"
+msgstr "Zu bereinigende Aktionsstatus"
+
+#: includes/class-wsacsc-admin.php:210
+msgid "Select which statuses to remove when clearing manually, when this plugin runs scheduled action cleanup, and (if this plugin’s action cleanup schedule is disabled) which statuses Action Scheduler may delete in the background:"
+msgstr "Wähle aus, welche Status bei manueller Bereinigung, bei der geplanten Aktionsbereinigung dieses Plugins und (wenn der Aktions-Bereinigungszeitplan dieses Plugins deaktiviert ist) bei der Hintergrundbereinigung von Action Scheduler entfernt werden sollen:"
+
+#: includes/class-wsacsc-admin.php:217
+msgid "Complete"
+msgstr "Abgeschlossen"
+
+#: includes/class-wsacsc-admin.php:218
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+#: includes/class-wsacsc-admin.php:219
+msgid "Canceled"
+msgstr "Abgebrochen"
+
+#: includes/class-wsacsc-admin.php:221
+msgid "Clear Selected Actions"
+msgstr "Ausgewählte Aktionen bereinigen"
+
+#: includes/class-wsacsc-admin.php:226
+msgid "Clear Logs Table"
+msgstr "Protokolltabelle bereinigen"
+
+#: includes/class-wsacsc-admin.php:227
+msgid "This will clear all entries in the logs table."
+msgstr "Dies wird alle Einträge in der Protokolltabelle löschen."
+
+#: includes/class-wsacsc-admin.php:228
+msgid "Clear Logs"
+msgstr "Protokolle bereinigen"
+
+#: includes/class-wsacsc-admin.php:232
+msgid "Optimize Tables"
+msgstr "Tabellen optimieren"
+
+#: includes/class-wsacsc-admin.php:233
+msgid "Optimize the database tables to reclaim unused space and potentially improve performance."
+msgstr "Optimiere die Datenbanktabellen, um ungenutzten Speicherplatz freizugeben und möglicherweise die Leistung zu verbessern."
+
+#: includes/class-wsacsc-admin.php:235
+msgid "Optimize Actions Table"
+msgstr "Aktionstabelle optimieren"
+
+#: includes/class-wsacsc-admin.php:236
+msgid "Optimize Logs Table"
+msgstr "Protokolltabelle optimieren"
+
+#: includes/class-wsacsc-admin.php:241
+msgid "Scheduling Options"
+msgstr "Planungsoptionen"
+
+#: includes/class-wsacsc-admin.php:242
 msgid "Finished actions can be removed automatically in two ways: this plugin’s scheduled cleanup (settings below) and Action Scheduler’s own built-in background cleanup for the actions table. The status checkboxes in “Clear Action Statuses” above define which statuses are affected—manual clearing, this plugin’s scheduled action cleanup, and (when this plugin’s action cleanup schedule is disabled) Action Scheduler’s background deletions."
 msgstr "Abgeschlossene Aktionen können auf zwei Arten automatisch entfernt werden: über die geplante Bereinigung dieses Plugins (Einstellungen unten) und über die eingebaute Hintergrundbereinigung von Action Scheduler für die Aktionstabelle. Die Status-Kontrollkästchen unter „Aktionsstatus bereinigen“ legen fest, welche Status betroffen sind – manuelle Bereinigung, die geplante Aktionsbereinigung dieses Plugins und (wenn der Aktions-Bereinigungszeitplan dieses Plugins deaktiviert ist) die Hintergrundlöschungen von Action Scheduler."
 
+#: includes/class-wsacsc-admin.php:243
 msgid "Cleanup schedule and retention period are separate. Cleanup schedule controls how often this plugin runs its own WordPress cron jobs (1–365 days, or empty/0 to disable). Retention period controls how old entries must be before they are deleted. For actions, age is measured by completion or last attempt time—not the original scheduled date."
 msgstr "Bereinigungszeitplan und Aufbewahrungsfrist sind getrennte Einstellungen. Der Bereinigungszeitplan legt fest, wie oft dieses Plugin seine eigenen WordPress-Cronjobs ausführt (1–365 Tage, oder leer/0 zum Deaktivieren). Die Aufbewahrungsfrist legt fest, wie alt Einträge sein müssen, bevor sie gelöscht werden. Bei Aktionen wird das Alter am Abschluss- oder letzten Ausführungszeitpunkt gemessen – nicht am ursprünglichen Planungsdatum."
 
+#: includes/class-wsacsc-admin.php:244
 msgid "If an actions cleanup schedule is enabled, only this plugin’s cron job deletes old actions (using the selected statuses above); Action Scheduler’s built-in action cleanup is turned off to avoid duplicate deletions. If that schedule is disabled, this plugin does not run scheduled action cleanup—the actions retention period is passed to Action Scheduler instead, which deletes actions in the selected statuses when they are older than that many days."
 msgstr "Ist ein Bereinigungszeitplan für Aktionen aktiviert, löscht nur der Cronjob dieses Plugins alte Aktionen (mit den oben gewählten Status); die eingebaute Aktionsbereinigung von Action Scheduler wird deaktiviert, um doppelte Löschungen zu vermeiden. Ist dieser Zeitplan deaktiviert, führt dieses Plugin keine geplante Aktionsbereinigung aus – die Aufbewahrungsfrist für Aktionen wird stattdessen an Action Scheduler übergeben, das Aktionen in den gewählten Status löscht, wenn sie älter als die angegebene Anzahl Tage sind."
 
+#: includes/class-wsacsc-admin.php:245
 msgid "Logs cleanup schedule and logs retention apply only to this plugin; Action Scheduler does not clean the logs table on its own."
 msgstr "Bereinigungszeitplan und Aufbewahrungsfrist für Protokolle gelten nur für dieses Plugin; Action Scheduler bereinigt die Protokolltabelle nicht von sich aus."
 
+#: includes/class-wsacsc-admin.php:246
 msgid "This plugin does not hide status filters on the Action Scheduler admin screen. Tabs such as Complete or Failed only appear when actions with those statuses exist in the database. On sites with a very large pending backlog, few actions may finish; if counts stay at zero, those tabs will not show."
 msgstr "Dieses Plugin blendet keine Statusfilter auf der Action-Scheduler-Verwaltungsseite aus. Registerkarten wie „Abgeschlossen“ oder „Fehlgeschlagen“ erscheinen nur, wenn Aktionen mit diesen Status in der Datenbank existieren. Bei sehr großem Pending-Rückstau werden wenige Aktionen abgeschlossen; bleiben die Zähler bei null, werden diese Registerkarten nicht angezeigt."
 
+#: includes/class-wsacsc-admin.php:249
 msgid "Action Statuses"
 msgstr "Aktionsstatus"
 
+#: includes/class-wsacsc-admin.php:251 includes/class-wsacsc-admin.php:277
 msgid "Cleanup Schedule:"
 msgstr "Bereinigungszeitplan:"
 
+#: includes/class-wsacsc-admin.php:254 includes/class-wsacsc-admin.php:269 includes/class-wsacsc-admin.php:280 includes/class-wsacsc-admin.php:295
+msgid "days"
+msgstr "Tage"
+
+#: includes/class-wsacsc-admin.php:256
 msgid "This plugin only: how often its WordPress cron job deletes old actions (empty or 0 = disabled, 1–365 days). When enabled, Action Scheduler’s built-in action cleanup is disabled. This is not the retention period."
 msgstr "Nur dieses Plugin: Wie oft sein WordPress-Cronjob alte Aktionen löscht (leer oder 0 = deaktiviert, 1–365 Tage). Wenn aktiviert, ist die eingebaute Aktionsbereinigung von Action Scheduler deaktiviert. Das ist nicht die Aufbewahrungsfrist."
 
+#: includes/class-wsacsc-admin.php:259 includes/class-wsacsc-admin.php:285
 msgid "Schedule Time:"
 msgstr "Zeitplan:"
 
+#: includes/class-wsacsc-admin.php:263
 msgid "This plugin only: time of day for its action cleanup job (WordPress timezone)."
 msgstr "Nur dieses Plugin: Tageszeit für den Aktions-Bereinigungsjob (WordPress-Zeitzone)."
 
+#: includes/class-wsacsc-admin.php:266 includes/class-wsacsc-admin.php:292
 msgid "Retention Period:"
 msgstr "Aufbewahrungsfrist:"
 
+#: includes/class-wsacsc-admin.php:271
 msgid "How long to keep actions before deletion (by completion or last attempt time, not scheduled date), for the statuses selected above. With a plugin action cleanup schedule enabled: used only by this plugin’s cron job. With that schedule disabled: passed to Action Scheduler’s background cleanup for the same selected statuses. 0 = delete all matching actions on every cleanup run. Required."
 msgstr "Wie lange Aktionen vor dem Löschen aufbewahrt werden (Abschluss- oder letzter Ausführungszeitpunkt, nicht Planungsdatum), für die oben gewählten Status. Mit aktiviertem Aktions-Bereinigungszeitplan: nur für den Cronjob dieses Plugins. Ohne diesen Zeitplan: wird an die Hintergrundbereinigung von Action Scheduler für dieselben Status übergeben. 0 = bei jedem Bereinigungslauf alle passenden Aktionen löschen. Pflichtfeld."
 
+#: includes/class-wsacsc-admin.php:275
 msgid "Logs"
 msgstr "Protokolle"
 
-msgid "How often to run cleanup (empty or 0 = disabled, 1-365 days)."
-msgstr "Wie oft die Bereinigung ausgeführt wird (leer oder 0 = deaktiviert, 1–365 Tage)."
-
+#: includes/class-wsacsc-admin.php:282
 msgid "This plugin only: how often its WordPress cron job deletes old log entries (empty or 0 = disabled, 1–365 days). Action Scheduler does not clean logs automatically. This is not the retention period."
 msgstr "Nur dieses Plugin: Wie oft sein WordPress-Cronjob alte Protokolleinträge löscht (leer oder 0 = deaktiviert, 1–365 Tage). Action Scheduler bereinigt Protokolle nicht automatisch. Das ist nicht die Aufbewahrungsfrist."
 
+#: includes/class-wsacsc-admin.php:289
 msgid "This plugin only: time of day for its log cleanup job (WordPress timezone)."
 msgstr "Nur dieses Plugin: Tageszeit für den Protokoll-Bereinigungsjob (WordPress-Zeitzone)."
 
+#: includes/class-wsacsc-admin.php:297
 msgid "This plugin only: delete log entries older than this many days (0 = delete all logs on each cleanup run). Required."
 msgstr "Nur dieses Plugin: Protokolleinträge löschen, die älter sind als diese Anzahl Tage (0 = bei jedem Bereinigungslauf alle Protokolle löschen). Pflichtfeld."
 
-msgid "Actions schedule interval must be empty or between 1 and 365 days."
-msgstr "Das Intervall für den Aktionszeitplan muss leer sein oder zwischen 1 und 365 Tagen liegen."
+#: includes/class-wsacsc-admin.php:301
+msgid "Save Schedule"
+msgstr "Zeitplan speichern"
 
-msgid "Logs schedule interval must be empty or between 1 and 365 days."
-msgstr "Das Intervall für den Protokollzeitplan muss leer sein oder zwischen 1 und 365 Tagen liegen."
+#: includes/class-wsacsc-admin.php:307
+msgid "Powered by Winning Solutions"
+msgstr "Powered by Winning Solutions"
 
-msgid "Actions schedule time must be in HH:MM format."
-msgstr "Die Zeit für den Aktionszeitplan muss im Format HH:MM angegeben werden."
-
-msgid "Logs schedule time must be in HH:MM format."
-msgstr "Die Zeit für den Protokollzeitplan muss im Format HH:MM angegeben werden."
-
-msgid "Actions retention period is required and must be between 0 and 365 days."
-msgstr "Die Aufbewahrungsfrist für Aktionen ist erforderlich und muss zwischen 0 und 365 Tagen liegen."
-
-msgid "Logs retention period is required and must be between 0 and 365 days."
-msgstr "Die Aufbewahrungsfrist für Protokolle ist erforderlich und muss zwischen 0 und 365 Tagen liegen."
-
-msgid "Clearing in progress… %s rows deleted so far."
-msgstr "Bereinigung läuft… bisher %s Zeilen gelöscht."
-
-msgid "Cleanup completed successfully!"
-msgstr "Bereinigung erfolgreich abgeschlossen!"
-
+#: includes/class-wsacsc-ajax.php:37
 msgid "Another cleanup or optimization is already running. Please wait until it finishes."
 msgstr "Eine andere Bereinigung oder Optimierung läuft bereits. Bitte warte, bis sie abgeschlossen ist."
 
+#: includes/class-wsacsc-ajax.php:81 includes/class-wsacsc-ajax.php:96 includes/class-wsacsc-ajax.php:150 includes/class-wsacsc-ajax.php:209 includes/class-wsacsc-ajax.php:305 includes/class-wsacsc-ajax.php:329 includes/class-wsacsc-ajax.php:356 includes/class-wsacsc-ajax.php:404
+msgid "Insufficient permissions."
+msgstr "Unzureichende Berechtigungen."
+
+#: includes/class-wsacsc-ajax.php:112 includes/class-wsacsc-ajax.php:156
+msgid "Action Scheduler tables do not exist."
+msgstr "Die Action-Scheduler-Tabellen existieren nicht."
+
+#: includes/class-wsacsc-ajax.php:131
 msgid "An error occurred while clearing actions."
 msgstr "Beim Bereinigen der Aktionen ist ein Fehler aufgetreten."
 
+#: includes/class-wsacsc-ajax.php:190
 msgid "An error occurred while clearing logs."
 msgstr "Beim Bereinigen der Protokolle ist ein Fehler aufgetreten."
 
+#: includes/class-wsacsc-ajax.php:230
+msgid "Actions schedule interval must be empty or between 1 and 365 days."
+msgstr "Das Intervall für den Aktionszeitplan muss leer sein oder zwischen 1 und 365 Tagen liegen."
+
+#: includes/class-wsacsc-ajax.php:234
+msgid "Logs schedule interval must be empty or between 1 and 365 days."
+msgstr "Das Intervall für den Protokollzeitplan muss leer sein oder zwischen 1 und 365 Tagen liegen."
+
+#: includes/class-wsacsc-ajax.php:238
+msgid "Actions schedule time must be in HH:MM format."
+msgstr "Die Zeit für den Aktionszeitplan muss im Format HH:MM angegeben werden."
+
+#: includes/class-wsacsc-ajax.php:242
+msgid "Logs schedule time must be in HH:MM format."
+msgstr "Die Zeit für den Protokollzeitplan muss im Format HH:MM angegeben werden."
+
+#: includes/class-wsacsc-ajax.php:246
+msgid "Actions retention period is required and must be between 0 and 365 days."
+msgstr "Die Aufbewahrungsfrist für Aktionen ist erforderlich und muss zwischen 0 und 365 Tagen liegen."
+
+#: includes/class-wsacsc-ajax.php:250
+msgid "Logs retention period is required and must be between 0 and 365 days."
+msgstr "Die Aufbewahrungsfrist für Protokolle ist erforderlich und muss zwischen 0 und 365 Tagen liegen."
+
+#: includes/class-wsacsc-ajax.php:288
+msgid "Failed to save schedule. Please try again."
+msgstr "Der Zeitplan konnte nicht gespeichert werden. Bitte versuche es erneut."
+
+#: includes/class-wsacsc-ajax.php:292
+msgid "The settings were saved, but the cleanup schedule could not be updated yet. The plugin will retry automatically."
+msgstr "Die Einstellungen wurden gespeichert, aber der Bereinigungszeitplan konnte noch nicht aktualisiert werden. Das Plugin versucht es automatisch erneut."
+
+#: includes/class-wsacsc-ajax.php:336 includes/class-wsacsc-ajax.php:363
+msgid "Invalid table type."
+msgstr "Ungültiger Tabellentyp."
+
+#. translators: %s: table type (actions or logs).
+#: includes/class-wsacsc-ajax.php:390
+#, php-format
+msgid "%s table optimized successfully!"
+msgstr "%s-Tabelle erfolgreich optimiert!"
+
+#: includes/class-wsacsc-ajax.php:411
+msgid "Invalid cleanup ID."
+msgstr "Ungültige Bereinigungs-ID."
+
+#: includes/class-wsacsc-ajax.php:427
 msgid "Cleanup progress was lost or is continuing in the background. Refresh the page to check table sizes."
 msgstr "Der Bereinigungsfortschritt ging verloren oder die Bereinigung läuft im Hintergrund weiter. Lade die Seite neu, um die Tabellengrößen zu prüfen."
 
+#: includes/class-wsacsc-ajax.php:435
+msgid "Invalid cleanup progress data."
+msgstr "Ungültige Fortschrittsdaten der Bereinigung."
+
+#: includes/class-wsacsc-ajax.php:441
 msgid "An error occurred during cleanup."
 msgstr "Während der Bereinigung ist ein Fehler aufgetreten."
 
-msgid "Retrying…"
-msgstr "Erneuter Versuch…"
+#: includes/class-wsacsc-ajax.php:453
+msgid "Cleanup completed successfully!"
+msgstr "Bereinigung erfolgreich abgeschlossen!"
+
+#. translators: %d: number of days.
+#: includes/class-wsacsc-scheduler.php:245
+#, php-format
+msgid "Every %d day"
+msgid_plural "Every %d days"
+msgstr[0] "Jeden Tag"
+msgstr[1] "Alle %d Tage"
+
+#. translators: 1: rows deleted so far, 2: rows to delete in total, 3: percentage done.
+#: includes/helpers.php:329
+#, php-format
+msgid "Clearing in progress… %1$s of %2$s rows deleted (%3$d%%)."
+msgstr "Bereinigung läuft… %1$s von %2$s Zeilen gelöscht (%3$d %%)."
+
+#. translators: %s: number of rows deleted so far.
+#: includes/helpers.php:342
+#, php-format
+msgid "Clearing in progress… %s rows deleted so far."
+msgstr "Bereinigung läuft… bisher %s Zeilen gelöscht."

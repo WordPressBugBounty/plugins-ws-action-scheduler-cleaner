@@ -35,21 +35,11 @@ class WSACSC_Activation {
 		}
 
 		if ( in_array( 'scheduled_date_gmt', $columns ) && in_array( 'status', $columns ) ) {
-			$wpdb->query(
-				$wpdb->prepare(
-					'CREATE INDEX IF NOT EXISTS as_status_scheduled ON %i (status, scheduled_date_gmt)',
-					$actions_table
-				)
-			);
+			WSACSC_Database::create_index_if_missing( $actions_table, 'as_status_scheduled', array( 'status', 'scheduled_date_gmt' ) );
 		}
 
 		if ( in_array( 'completed_date_gmt', $columns ) && in_array( 'status', $columns ) ) {
-			$wpdb->query(
-				$wpdb->prepare(
-					'CREATE INDEX IF NOT EXISTS as_status_completed ON %i (status, completed_date_gmt)',
-					$actions_table
-				)
-			);
+			WSACSC_Database::create_index_if_missing( $actions_table, 'as_status_completed', array( 'status', 'completed_date_gmt' ) );
 		}
 
 		$default_retention      = apply_filters( 'action_scheduler_retention_period', 30 * DAY_IN_SECONDS );
@@ -75,10 +65,8 @@ class WSACSC_Activation {
 
 		$actions_table = $wpdb->prefix . 'actionscheduler_actions';
 		if ( WSACSC_Database::check_tables_exist() ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
-			$wpdb->query( "DROP INDEX IF EXISTS as_status_scheduled ON `{$actions_table}`" );
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
-			$wpdb->query( "DROP INDEX IF EXISTS as_status_completed ON `{$actions_table}`" );
+			WSACSC_Database::drop_index_if_exists( $actions_table, 'as_status_scheduled' );
+			WSACSC_Database::drop_index_if_exists( $actions_table, 'as_status_completed' );
 		}
 
 		$hook_names = array( 'wsacsc_cleanup_logs', 'wsacsc_cleanup_actions' );

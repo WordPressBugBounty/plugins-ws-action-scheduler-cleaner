@@ -4,7 +4,7 @@ jQuery(document).ready(function($) {
     const $wrap = $('.wrap.wsacsc-cleaner');
     const scheduleFieldSelector = '#actions-schedule-interval, #actions-schedule-time, #actions-retention, #logs-schedule-interval, #logs-schedule-time, #logs-retention';
     const destructiveButtonSelector = '#clear-actions, #clear-logs, #optimize-actions, #optimize-logs';
-    const POLL_INTERVAL_MS = 650;
+    const POLL_INTERVAL_MS = 250;
     const POLL_RETRY_MAX_MS = 8000;
 
     function setAriaBusy(busy) {

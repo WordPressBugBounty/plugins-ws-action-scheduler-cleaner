@@ -49,6 +49,75 @@ class WSACSC_Database {
 	}
 
 	/**
+	 * Check whether an index exists on a table.
+	 *
+	 * Uses SHOW INDEX because MySQL does not support IF [NOT] EXISTS on CREATE INDEX or DROP INDEX.
+	 * Only MariaDB supports that syntax.
+	 *
+	 * @param string $table      Full table name, including the prefix.
+	 * @param string $index_name Index name.
+	 * @return bool True if the index exists. False if it does not exist or the query fails.
+	 */
+	public static function index_exists( string $table, string $index_name ): bool {
+		global $wpdb;
+
+		$query  = $wpdb->prepare( 'SHOW INDEX FROM %i WHERE Key_name = %s', $table, $index_name );
+		$result = $wpdb->get_results( $query );
+
+		return ! empty( $result );
+	}
+
+	/**
+	 * Create an index if it does not exist yet.
+	 *
+	 * Works on MySQL and MariaDB. A concurrent request can create the same index between
+	 * the check and the CREATE INDEX statement. In that case the query fails and returns false.
+	 *
+	 * @param string   $table      Full table name, including the prefix.
+	 * @param string   $index_name Index name.
+	 * @param string[] $columns    Column names in index order.
+	 * @return bool True if the index exists after the call.
+	 */
+	public static function create_index_if_missing( string $table, string $index_name, array $columns ): bool {
+		global $wpdb;
+
+		if ( empty( $columns ) ) {
+			return false;
+		}
+
+		if ( self::index_exists( $table, $index_name ) ) {
+			return true;
+		}
+
+		$column_placeholders = implode( ', ', array_fill( 0, count( $columns ), '%i' ) );
+		// phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Only %i placeholders are interpolated.
+		$query = $wpdb->prepare( "CREATE INDEX %i ON %i ({$column_placeholders})", $index_name, $table, ...array_values( $columns ) );
+
+		return false !== $wpdb->query( $query );
+	}
+
+	/**
+	 * Drop an index if it exists.
+	 *
+	 * Works on MySQL and MariaDB.
+	 *
+	 * @param string $table      Full table name, including the prefix.
+	 * @param string $index_name Index name.
+	 * @return bool True if the index does not exist after the call.
+	 */
+	public static function drop_index_if_exists( string $table, string $index_name ): bool {
+		global $wpdb;
+
+		if ( ! self::index_exists( $table, $index_name ) ) {
+			return true;
+		}
+
+		$query = $wpdb->prepare( 'DROP INDEX %i ON %i', $index_name, $table );
+
+		return false !== $wpdb->query( $query );
+	}
+
+	/**
 	 * Clear cached table size data.
 	 */
 	public static function flush_table_size_cache(): void {

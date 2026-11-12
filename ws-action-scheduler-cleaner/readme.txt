@@ -3,7 +3,7 @@ Contributors: winningsolutions
 Donate link: https://www.winning-solutions.de
 Requires at least: 6.3
 Tested up to: 7.1
-Stable tag: 1.3.1
+Stable tag: 1.3.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -80,6 +80,13 @@ For best results, we recommend setting up an automatic clearing schedule to main
 
 == Changelog ==
 
+= 2026-11-10: 1.3.2 =
+* Fixed: With a cleanup schedule turned on, Action Scheduler deleted all finished actions at once. It now keeps them for your retention period.
+* Fixed: Activation and deactivation no longer cause database errors on MySQL. Table sizes now show correctly on MySQL 8.
+* Fixed: Clearing old actions now also removes their log entries. Retention now uses UTC time.
+* Improved: Clearing millions of finished actions or logs now takes seconds instead of minutes. Other clears show their progress as rows deleted of the total and no longer run twice at the same time or stop early.
+* Improved: Faster table statistics, no duplicate database index, complete German translations, and code that follows the WordPress Coding Standards.
+
 = 2026-10-15: 1.3.1 =
 * **Fix high Redis and object cache load**: The plugin no longer checks and repairs its cron events on every page request. In 1.3.0, this check could flush the whole `options` cache group several times per second. With Redis Object Cache, each flush scans the full Redis keyspace, so Redis could reach 100% CPU.
 * **Fix scheduled cleanup without a time of day**: When no time of day was set, the next run moved forward on every check, so the scheduled cleanup never ran. Existing valid events now keep their next run time.
@@ -116,7 +123,7 @@ For best results, we recommend setting up an automatic clearing schedule to main
 * **Improved scheduling logic for time**: Fixed a bug that affected same-day changes of cleanup times.
 * **Improved AJAX cleanup performance**: AJAX-based cleanup now uses batch processing with larger batches (5000 rows per batch, so still a low enough number that shouldn't cause DB server issues) for faster cleanup of large tables.
 * **Enhanced user feedback**: Added modern loading spinner animation and italic styling to progress messages. Buttons remain disabled and progress messages stay visible during cleanup operations.
-* **Prevented timeouts on large tables**: Both AJAX-based and scheduled cleanup operations now temporarily increase PHP execution time and memory limits during cleanup to handle very large tables (multiple gigabytes) without timing out. Original PHP settings are automatically restored after cleanup completes.
+* **Prevented timeouts on large tables**: Both AJAX-based and scheduled cleanup operations now temporarily increase PHP execution time and memory limits during cleanup to handle very large tables (multiple gigabytes) without timing out. Original PHP settings are automatically restored after cleanup completes. (Since 1.3.2, the memory limit is only raised and not lowered again.)
 * **Added cron health checking for version migration**: We now handle edge cases for crons after version migration better and fixed some uninstall behavior issues.
 
 = 2025-11-20: 1.2.0 =
@@ -140,6 +147,9 @@ For best results, we recommend setting up an automatic clearing schedule to main
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.3.2 =
+* Fixes early deletion of finished actions when a cleanup schedule is turned on. Recommended for all users.
 
 = 1.3.1 =
 * Fixes very high Redis CPU load caused by repeated cache group flushes, and scheduled cleanups that never ran when no time of day was set. Recommended for all users, especially sites with a persistent object cache.
@@ -170,17 +180,23 @@ The following filters (since 1.3.0) let you tune behavior for your hosting envir
 
 = Manual cleanup (admin UI / AJAX) =
 
-* `wsacsc_ajax_cleanup_batch_size` (default: `10000`) — Maximum rows deleted per `DELETE` statement during manual clear operations initiated from the admin screen. Higher values can speed up very large tables but increase load per query.
-* `wsacsc_ajax_cleanup_max_seconds` (default: `18`) — Seconds of work per AJAX request before the plugin saves progress and returns. The admin UI polls for the next chunk while you keep the page open. Increase on slow hosts if chunks finish too quickly; decrease if requests time out.
+* `wsacsc_ajax_cleanup_batch_size` (default: `10000`) — Maximum rows deleted per `DELETE` statement during manual clear operations initiated from the admin screen. Since 1.3.2, each job starts with smaller batches and adapts the size to the target time below, so this is an upper limit.
+* `wsacsc_ajax_cleanup_target_batch_seconds` (default: `1.0`) — Target duration in seconds of one `DELETE` statement during manual clear operations. The batch size doubles while statements are faster than half this value and halves when they take more than twice this value.
+* `wsacsc_ajax_cleanup_sleep_us` (default: `5000`) — Microseconds to pause between two `DELETE` statements during manual clear operations.
+* `wsacsc_ajax_cleanup_max_seconds` (default: `5`) — Seconds of work per AJAX request before the plugin saves progress and returns. The admin UI polls for the next chunk while you keep the page open, so a lower value updates the progress text more often. Decrease if requests time out.
 
 = Scheduled cleanup (WP-Cron) =
 
-* `wsacsc_cron_cleanup_batch_size` (default: `2000`) — Same as the AJAX batch size, but for automatic retention cleanup run on a schedule. Defaults are lower than manual cleanup to reduce impact on live traffic.
+* `wsacsc_cron_cleanup_batch_size` (default: `1000`) — Same as the AJAX batch size, but for automatic retention cleanup run on a schedule. Defaults are lower than manual cleanup to reduce impact on live traffic.
+* `wsacsc_cron_cleanup_target_batch_seconds` (default: `0.5`) — Same as the AJAX target time, but for scheduled cleanup.
+* `wsacsc_cron_cleanup_sleep_us` (default: `25000`) — Microseconds to pause between two `DELETE` statements during scheduled cleanup.
 * `wsacsc_cron_cleanup_max_seconds` (default: `45`) — Seconds of work per cron run before the job pauses and schedules continuation (see below).
 
 = Background continuation =
 
-* `wsacsc_cleanup_use_background_continuation` (default: `true`) — When a chunk ends before deletion is finished, schedule a single WP-Cron event to resume the job in the background. This is important for scheduled cleanup on large tables and when no admin session is polling progress. Manual cleanup in the browser also continues via AJAX polling; setting this filter to `false` disables cron-based resumption only (unfinished scheduled jobs may stall unless something else triggers the next chunk).
+* `wsacsc_cleanup_use_background_continuation` (default: `true`) — When a chunk ends before deletion is finished, schedule a single WP-Cron event to resume the job in the background. This is important for scheduled cleanup on large tables and when no admin session is polling progress. Manual cleanup in the browser also continues via AJAX polling; setting this filter to `false` disables cron-based resumption only (unfinished scheduled jobs may stall unless something else triggers the next chunk). Since 1.3.2, only one process works on a job at a time: while the admin page polls a manual job, the background continuation waits, and it takes over about 25 seconds after the page stops polling.
+* `wsacsc_cleanup_continuation_delay` (default: `30`) — Seconds until the background continuation runs. Clamped between `15` and `120`.
+* `wsacsc_cron_cleanup_cli_max_seconds` (default: `600`) — When WP-Cron runs through WP-CLI (for example `wp cron event run --due-now` from a system cron job), a scheduled cleanup keeps running its next chunks in the same process, with the normal pause between chunks, instead of waiting for the next system cron run. After this many seconds, it starts no new chunk and leaves the rest to the next run.
 
 = Scheduled auto-optimize =
 
@@ -188,6 +204,16 @@ After a scheduled retention pass deletes all matching rows for a table, the plug
 
 * `wsacsc_scheduled_auto_optimize_max_rows` (default: `100000`) — Run auto-optimize only if the table's total row count is at or below this value after cleanup. Prevents long, blocking optimize operations on tables that are still huge. Values below `1000` are raised to `1000`.
 * `wsacsc_scheduled_auto_optimize_delay_seconds` (default: `5`) — Seconds to wait after the last delete batch before running `OPTIMIZE TABLE`, giving the database a short breather. Clamped between `0` and `60`.
+
+= Resources and statistics =
+
+* `wsacsc_clear_actions_use_rebuild` (default: `true`) — When "Clear Selected Actions" deletes almost all rows of a large table, the plugin copies the few rows to keep, empties the actions and logs tables with `TRUNCATE TABLE`, and copies the kept rows back with their original IDs. This takes seconds instead of minutes and frees the disk space at once. The tables are locked during the rebuild, so Action Scheduler waits briefly and loses nothing. The plugin falls back to deleting in batches when the conditions below are not met, when the database user lacks the `CREATE`, `DROP`, `ALTER` or `LOCK TABLES` privilege, or when the tables are busy for more than 5 seconds. If a rebuild stops halfway, the plugin restores the kept rows on the next admin page load. Scheduled cleanup never uses the rebuild.
+* `wsacsc_rebuild_min_rows` (default: `100000`) — Smallest number of rows to delete for which the rebuild is used.
+* `wsacsc_rebuild_max_kept_actions` (default: `10000`) — Largest number of kept actions (for example pending actions) for which the rebuild is used. The lock time grows with this number.
+* `wsacsc_rebuild_max_kept_logs` (default: `40000`) — Largest number of kept log entries for which the rebuild is used.
+* `wsacsc_clear_logs_use_truncate` (default: `true`) — "Clear Logs" and a logs retention of 0 days empty the logs table with `TRUNCATE TABLE`, which takes under a second and frees the disk space at once. This needs the database `DROP` privilege. Without it, or when this filter returns `false`, the plugin deletes the log entries in batches.
+* `wsacsc_cleanup_memory_limit` (default: `512M`) — Memory limit for cleanup and optimize requests. The plugin only raises the limit through `wp_raise_memory_limit()` and never lowers it.
+* `wsacsc_exact_count_max_rows` (default: `1000000`) — Row counts on the admin screen are exact up to this value. For a larger table, the screen shows the estimate of the database server with a `~` prefix. Values below `1000` are raised to `1000`.
 
 Example (gentler cron, no background continuation):
 

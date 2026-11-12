@@ -12,63 +12,72 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
-$plugin_file = __FILE__;
-$plugin_dir  = plugin_dir_path( $plugin_file );
+/**
+ * Remove all plugin data: indexes, cron events, jobs, locks, options, and cache entries.
+ *
+ * The code runs in a function so that it defines no global variables.
+ */
+function wsacsc_uninstall(): void {
+	$plugin_dir = plugin_dir_path( __FILE__ );
 
-if ( file_exists( $plugin_dir . 'includes/helpers.php' ) ) {
-	require_once $plugin_dir . 'includes/helpers.php';
-}
-if ( file_exists( $plugin_dir . 'includes/class-database.php' ) ) {
-	require_once $plugin_dir . 'includes/class-database.php';
-}
-if ( file_exists( $plugin_dir . 'includes/class-scheduler.php' ) ) {
-	require_once $plugin_dir . 'includes/class-scheduler.php';
-}
+	foreach ( array( 'helpers.php', 'class-wsacsc-database.php', 'class-wsacsc-job-lock.php', 'class-wsacsc-rebuild.php', 'class-wsacsc-cleanup.php', 'class-wsacsc-scheduler.php' ) as $file ) {
+		if ( file_exists( $plugin_dir . 'includes/' . $file ) ) {
+			require_once $plugin_dir . 'includes/' . $file;
+		}
+	}
 
-global $wpdb;
+	// Put back the kept rows of an interrupted fast clear before anything else.
+	if ( class_exists( 'WSACSC_Rebuild' ) && WSACSC_Rebuild::recover() ) {
+		WSACSC_Rebuild::drop_work_tables();
+	}
 
-$actions_table = $wpdb->prefix . 'actionscheduler_actions';
-if ( class_exists( 'WSACSC_Database' ) && WSACSC_Database::check_tables_exist() ) {
-	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
-	$wpdb->query( "DROP INDEX IF EXISTS as_status_scheduled ON `{$actions_table}`" );
-	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
-	$wpdb->query( "DROP INDEX IF EXISTS as_status_completed ON `{$actions_table}`" );
-}
+	if ( class_exists( 'WSACSC_Database' ) ) {
+		WSACSC_Database::drop_plugin_indexes();
+	}
 
-$hook_names = array( 'wsacsc_cleanup_logs', 'wsacsc_cleanup_actions' );
+	$hook_names = array( 'wsacsc_cleanup_logs', 'wsacsc_cleanup_actions' );
 
-if ( class_exists( 'WSACSC_Scheduler' ) ) {
-	WSACSC_Scheduler::winningsolutions_force_clear_cron_hooks( $hook_names );
-} else {
+	if ( class_exists( 'WSACSC_Scheduler' ) ) {
+		WSACSC_Scheduler::winningsolutions_force_clear_cron_hooks( $hook_names );
+	} else {
+		foreach ( $hook_names as $hook_name ) {
+			wp_unschedule_hook( $hook_name );
+		}
+	}
+
 	foreach ( $hook_names as $hook_name ) {
-		wp_unschedule_hook( $hook_name );
+		if ( false !== wp_next_scheduled( $hook_name ) && function_exists( 'wsacsc_log' ) ) {
+			wsacsc_log( sprintf( 'Warning - Hook %s still exists after cleanup attempt', $hook_name ) );
+		}
 	}
-}
 
-foreach ( $hook_names as $hook_name ) {
-	$still_exists = wp_next_scheduled( $hook_name );
-	if ( false !== $still_exists && function_exists( 'wsacsc_should_log' ) && wsacsc_should_log() ) {
-		error_log( sprintf( 'WS Action Scheduler Cleaner: Warning - Hook %s still exists after cleanup attempt', $hook_name ) );
+	wp_unschedule_hook( 'wsacsc_maintain_indexes' );
+
+	if ( class_exists( 'WSACSC_Cleanup' ) ) {
+		WSACSC_Cleanup::delete_all_jobs();
 	}
+
+	$plugin_options = array(
+		'wsacsc_logs_retention',
+		'wsacsc_actions_retention',
+		'wsacsc_selected_statuses',
+		'wsacsc_actions_schedule_interval',
+		'wsacsc_logs_schedule_interval',
+		'wsacsc_actions_schedule_time',
+		'wsacsc_logs_schedule_time',
+		'wsacsc_migration_v2_done',
+		'wsacsc_db_version',
+		'wsacsc_schedule_state',
+		'wsacsc_schedule_lock',
+		'wsacsc_schedule_revision',
+	);
+
+	foreach ( $plugin_options as $option ) {
+		delete_option( $option );
+	}
+
+	wp_cache_delete( 'wsacsc_tables_exist', 'wsacsc' );
+	wp_cache_delete( 'wsacsc_table_sizes', 'wsacsc' );
 }
 
-$plugin_options = array(
-	'wsacsc_logs_retention',
-	'wsacsc_actions_retention',
-	'wsacsc_selected_statuses',
-	'wsacsc_actions_schedule_interval',
-	'wsacsc_logs_schedule_interval',
-	'wsacsc_actions_schedule_time',
-	'wsacsc_logs_schedule_time',
-	'wsacsc_migration_v2_done',
-	'wsacsc_schedule_state',
-	'wsacsc_schedule_lock',
-	'wsacsc_schedule_revision',
-);
-
-foreach ( $plugin_options as $option ) {
-	delete_option( $option );
-}
-
-wp_cache_delete( 'wsacsc_tables_exist', 'wsacsc' );
-wp_cache_delete( 'wsacsc_table_sizes', 'wsacsc' );
+wsacsc_uninstall();

@@ -23,6 +23,72 @@ function wsacsc_should_log(): bool {
 }
 
 /**
+ * Write a diagnostic message to the PHP error log when logging is on.
+ *
+ * @param string $message Message without the plugin name prefix.
+ */
+function wsacsc_log( string $message ): void {
+	if ( ! wsacsc_should_log() ) {
+		return;
+	}
+
+	// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Diagnostic output only when WP_DEBUG or plugin development mode is on.
+	error_log( 'WS Action Scheduler Cleaner: ' . $message );
+}
+
+/**
+ * Set the PHP time limit when the host allows it.
+ *
+ * @param int $seconds Seconds. 0 means no limit.
+ */
+function wsacsc_set_time_limit( int $seconds ): void {
+	if ( ! function_exists( 'set_time_limit' ) ) {
+		return;
+	}
+
+	$disabled_functions = array_map( 'trim', explode( ',', (string) ini_get( 'disable_functions' ) ) );
+	if ( in_array( 'set_time_limit', $disabled_functions, true ) ) {
+		return;
+	}
+
+	set_time_limit( max( 0, $seconds ) );
+}
+
+/**
+ * Cutoff in UTC for a retention period.
+ *
+ * The cutoff is calculated in PHP so that it does not depend on the time zone of the
+ * database session, and so that it stays the same for all chunks of one job.
+ *
+ * @param int $retention_days Retention in days (1 to 365).
+ * @return string Date and time in the format Y-m-d H:i:s (UTC).
+ */
+function wsacsc_get_retention_cutoff_gmt( int $retention_days ): string {
+	return gmdate( 'Y-m-d H:i:s', time() - ( $retention_days * DAY_IN_SECONDS ) );
+}
+
+/**
+ * Whether a value is a valid retention cutoff.
+ *
+ * @param mixed $value Value from stored progress data.
+ * @return bool True for a UTC date in the format Y-m-d H:i:s that is not in the future and not older than 366 days.
+ */
+function wsacsc_is_valid_retention_cutoff( $value ): bool {
+	if ( ! is_string( $value ) ) {
+		return false;
+	}
+
+	$date = DateTimeImmutable::createFromFormat( 'Y-m-d H:i:s', $value, new DateTimeZone( 'UTC' ) );
+	if ( false === $date || $date->format( 'Y-m-d H:i:s' ) !== $value ) {
+		return false;
+	}
+
+	$timestamp = $date->getTimestamp();
+
+	return $timestamp <= time() && $timestamp >= time() - ( 366 * DAY_IN_SECONDS );
+}
+
+/**
  * Action statuses allowed for cleanup operations.
  *
  * @return string[]
@@ -63,9 +129,9 @@ function wsacsc_get_actions_retention_date_column(): string {
 
 	global $wpdb;
 
-	$actions_table   = $wpdb->prefix . 'actionscheduler_actions';
-	$columns_query   = $wpdb->prepare( 'DESC %i', $actions_table );
-	$columns_result  = $wpdb->get_results( $columns_query );
+	$actions_table = $wpdb->prefix . 'actionscheduler_actions';
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Table structure of Action Scheduler. The result is cached in a static variable.
+	$columns_result  = $wpdb->get_results( $wpdb->prepare( 'DESC %i', $actions_table ) );
 	$columns         = is_array( $columns_result ) ? wp_list_pluck( $columns_result, 'Field' ) : array();
 	$allowed_columns = wsacsc_get_allowed_actions_retention_date_columns();
 
@@ -109,8 +175,28 @@ function wsacsc_build_actions_retention_where( array $selected_statuses, int $re
 	$date_column = wsacsc_get_actions_retention_date_column();
 
 	return array(
-		'where_clause' => 'status IN (' . $placeholders . ') AND `' . $date_column . '` < DATE_SUB(NOW(), INTERVAL %d DAY)',
-		'where_params' => array_merge( $selected_statuses, array( $retention_days ) ),
+		'where_clause' => 'status IN (' . $placeholders . ') AND `' . $date_column . '` < %s',
+		'where_params' => array_merge( $selected_statuses, array( wsacsc_get_retention_cutoff_gmt( $retention_days ) ) ),
+	);
+}
+
+/**
+ * Build WHERE clause and parameters for scheduled logs retention cleanup.
+ *
+ * @param int $retention_days Retention in days (0 = all log entries).
+ * @return array{where_clause: string, where_params: array}
+ */
+function wsacsc_build_logs_retention_where( int $retention_days ): array {
+	if ( 0 === $retention_days ) {
+		return array(
+			'where_clause' => '1=1',
+			'where_params' => array(),
+		);
+	}
+
+	return array(
+		'where_clause' => '`log_date_gmt` < %s',
+		'where_params' => array( wsacsc_get_retention_cutoff_gmt( $retention_days ) ),
 	);
 }
 
@@ -158,12 +244,11 @@ function wsacsc_validate_cleanup_progress( $progress ) {
 		if ( $logs_table !== $table || ! empty( $where_params ) ) {
 			return false;
 		}
-	} elseif ( '`log_date_gmt` < DATE_SUB(NOW(), INTERVAL %d DAY)' === $where_clause ) {
+	} elseif ( '`log_date_gmt` < %s' === $where_clause ) {
 		if ( $logs_table !== $table || 1 !== count( $where_params ) ) {
 			return false;
 		}
-		$retention_days = (int) $where_params[0];
-		if ( $retention_days < 1 || $retention_days > 365 ) {
+		if ( ! wsacsc_is_valid_retention_cutoff( $where_params[0] ) ) {
 			return false;
 		}
 	} elseif ( preg_match( '/^status IN \((%s(?:,\s*%s)*)\)$/', $where_clause ) ) {
@@ -181,7 +266,7 @@ function wsacsc_validate_cleanup_progress( $progress ) {
 				return false;
 			}
 		}
-	} elseif ( preg_match( '/^status IN \((%s(?:,\s*%s)*)\) AND `(completed_date_gmt|last_attempt_gmt|scheduled_date_gmt)` < DATE_SUB\(NOW\(\), INTERVAL %d DAY\)$/', $where_clause, $matches ) ) {
+	} elseif ( preg_match( '/^status IN \((%s(?:,\s*%s)*)\) AND `(completed_date_gmt|last_attempt_gmt|scheduled_date_gmt)` < %s$/', $where_clause, $matches ) ) {
 		if ( $actions_table !== $table ) {
 			return false;
 		}
@@ -195,8 +280,7 @@ function wsacsc_validate_cleanup_progress( $progress ) {
 			return false;
 		}
 
-		$retention_days = (int) $where_params[ count( $where_params ) - 1 ];
-		if ( $retention_days < 1 || $retention_days > 365 ) {
+		if ( ! wsacsc_is_valid_retention_cutoff( $where_params[ count( $where_params ) - 1 ] ) ) {
 			return false;
 		}
 
@@ -220,6 +304,10 @@ function wsacsc_validate_cleanup_progress( $progress ) {
 		$progress['total_deleted'] = max( 0, (int) $progress['total_deleted'] );
 	}
 
+	if ( isset( $progress['total_to_delete'] ) ) {
+		$progress['total_to_delete'] = max( 0, (int) $progress['total_to_delete'] );
+	}
+
 	if ( isset( $progress['context'] ) && ! in_array( $progress['context'], array( 'ajax', 'cron' ), true ) ) {
 		return false;
 	}
@@ -230,10 +318,21 @@ function wsacsc_validate_cleanup_progress( $progress ) {
 /**
  * Format in-progress cleanup message with rows deleted.
  *
- * @param int $total_deleted Rows deleted so far.
+ * @param int $total_deleted   Rows deleted so far.
+ * @param int $total_to_delete Rows the job counted at its start, or 0 if unknown.
  * @return string
  */
-function wsacsc_format_cleanup_progress_message( int $total_deleted ): string {
+function wsacsc_format_cleanup_progress_message( int $total_deleted, int $total_to_delete = 0 ): string {
+	if ( $total_to_delete > 0 && $total_deleted < $total_to_delete ) {
+		return sprintf(
+			/* translators: 1: rows deleted so far, 2: rows to delete in total, 3: percentage done. */
+			__( 'Clearing in progress… %1$s of %2$s rows deleted (%3$d%%).', 'ws-action-scheduler-cleaner' ),
+			number_format_i18n( $total_deleted ),
+			number_format_i18n( $total_to_delete ),
+			(int) floor( $total_deleted / $total_to_delete * 100 )
+		);
+	}
+
 	if ( $total_deleted <= 0 ) {
 		return __( 'Clearing in progress...', 'ws-action-scheduler-cleaner' );
 	}
