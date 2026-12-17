@@ -2,12 +2,12 @@
 /**
  * Plugin Name: WS Action Scheduler Cleaner
  * Description: Suffering from database bloat? Try cleaning up the Action Scheduler tables through an easy-to-understand GUI.
- * Version: 1.3.2
+ * Version: 1.3.3
  * Author: Winning Solutions - Nagel & Mäder GbR
  * Author URI: https://www.winning-solutions.de
  * Requires at least: 6.3
  * Requires PHP: 7.4
- * Tested up to: 7.1
+ * Tested up to: 7.2
  * Text Domain: ws-action-scheduler-cleaner
  * Domain Path: /languages
  * License: GPLv2 or later
@@ -25,7 +25,7 @@ define( 'WSACSC_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WSACSC_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
 // Keep equal to the Version header and to the Stable tag in readme.txt.
-define( 'WSACSC_VERSION', '1.3.2' );
+define( 'WSACSC_VERSION', '1.3.3' );
 
 require_once WSACSC_PLUGIN_DIR . 'includes/helpers.php';
 require_once WSACSC_PLUGIN_DIR . 'includes/class-wsacsc-database.php';

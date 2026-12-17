@@ -249,7 +249,7 @@ jQuery(document).ready(function($) {
         }
     }
 
-    $('input[name="status[]"]').change(function() {
+    $('input[name="status[]"]').on('change', function() {
         saveSelectedStatuses();
     });
 
@@ -336,7 +336,7 @@ jQuery(document).ready(function($) {
         finishDestructiveOp(messageSelector, null);
     }
 
-    $('#clear-actions').click(function() {
+    $('#clear-actions').on('click', function() {
         if ($(this).prop('disabled') || destructiveOpInProgress) {
             return;
         }
@@ -378,7 +378,7 @@ jQuery(document).ready(function($) {
         });
     });
 
-    $('#clear-logs').click(function() {
+    $('#clear-logs').on('click', function() {
         if ($(this).prop('disabled') || destructiveOpInProgress) {
             return;
         }
@@ -477,7 +477,7 @@ jQuery(document).ready(function($) {
 
     validateScheduleFields();
 
-    $('#save-schedule').click(function() {
+    $('#save-schedule').on('click', function() {
         if ($(this).prop('disabled')) {
             return;
         }

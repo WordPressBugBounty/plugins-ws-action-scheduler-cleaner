@@ -1,36 +1,39 @@
-#
 msgid ""
 msgstr ""
 "Project-Id-Version: WS Action Scheduler Cleaner\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ws-action-scheduler-cleaner\n"
-"POT-Creation-Date: 2026-11-10T20:25:22+00:00\n"
-"PO-Revision-Date: 2026-11-10 12:00+0000\n"
 "Last-Translator: Marco Brack <mbrack@winning-solutions.de>\n"
 "Language-Team: \n"
-"Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-10T20:25:22+00:00\n"
+"PO-Revision-Date: 2026-12-17T18:49:48+00:00\n"
+"Language: de\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: ws-action-scheduler-cleaner\n"
 "X-Generator: Poedit 3.8\n"
 
 #. Plugin Name of the plugin
-#: ws-action-scheduler-cleaner.php includes/class-wsacsc-admin.php:70 includes/class-wsacsc-admin.php:149 includes/class-wsacsc-admin.php:156
+#: ws-action-scheduler-cleaner.php:3
+#: includes/class-wsacsc-admin.php:70
+#: includes/class-wsacsc-admin.php:149
+#: includes/class-wsacsc-admin.php:156
 msgid "WS Action Scheduler Cleaner"
 msgstr "WS Action Scheduler Cleaner"
 
 #. Description of the plugin
-#: ws-action-scheduler-cleaner.php
+#: ws-action-scheduler-cleaner.php:4
 msgid "Suffering from database bloat? Try cleaning up the Action Scheduler tables through an easy-to-understand GUI."
 msgstr "Leidet deine Datenbank unter aufgeblähten Tabellen? Bereinige die Action-Scheduler-Tabellen über eine leicht verständliche Oberfläche."
 
 #. Author of the plugin
-#: ws-action-scheduler-cleaner.php
+#: ws-action-scheduler-cleaner.php:6
 msgid "Winning Solutions - Nagel & Mäder GbR"
 msgstr "Winning Solutions - Nagel & Mäder GbR"
 
 #. Author URI of the plugin
-#: ws-action-scheduler-cleaner.php
+#: ws-action-scheduler-cleaner.php:7
 msgid "https://www.winning-solutions.de"
 msgstr "https://www.winning-solutions.de"
 
@@ -42,11 +45,14 @@ msgstr "Einstellungen"
 msgid "WS AS Cleaner"
 msgstr "WS AS Cleaner"
 
-#: includes/class-wsacsc-admin.php:118 includes/class-wsacsc-ajax.php:108 includes/class-wsacsc-ajax.php:314
+#: includes/class-wsacsc-admin.php:118
+#: includes/class-wsacsc-ajax.php:108
+#: includes/class-wsacsc-ajax.php:333
 msgid "Please select at least one status to clear."
 msgstr "Bitte wähle mindestens einen Status zum Bereinigen aus."
 
-#: includes/class-wsacsc-admin.php:119 includes/helpers.php:337
+#: includes/class-wsacsc-admin.php:119
+#: includes/helpers.php:337
 msgid "Clearing in progress..."
 msgstr "Bereinigung läuft..."
 
@@ -58,19 +64,25 @@ msgstr "Bitte warte..."
 msgid "An error occurred. Please try again."
 msgstr "Ein Fehler ist aufgetreten. Bitte versuche es erneut."
 
-#: includes/class-wsacsc-admin.php:122 includes/class-wsacsc-ajax.php:138
+#: includes/class-wsacsc-admin.php:122
+#: includes/class-wsacsc-ajax.php:135
+#: includes/class-wsacsc-ajax.php:157
 msgid "Selected actions cleared successfully!"
 msgstr "Ausgewählte Aktionen erfolgreich bereinigt!"
 
-#: includes/class-wsacsc-admin.php:123 includes/class-wsacsc-ajax.php:180 includes/class-wsacsc-ajax.php:197
+#: includes/class-wsacsc-admin.php:123
+#: includes/class-wsacsc-ajax.php:199
+#: includes/class-wsacsc-ajax.php:216
 msgid "Logs cleared successfully!"
 msgstr "Protokolle erfolgreich bereinigt!"
 
-#: includes/class-wsacsc-admin.php:124 includes/class-wsacsc-ajax.php:295
+#: includes/class-wsacsc-admin.php:124
+#: includes/class-wsacsc-ajax.php:314
 msgid "Schedule saved successfully!"
 msgstr "Zeitplan erfolgreich gespeichert!"
 
-#: includes/class-wsacsc-admin.php:125 includes/class-wsacsc-ajax.php:319
+#: includes/class-wsacsc-admin.php:125
+#: includes/class-wsacsc-ajax.php:338
 msgid "Statuses saved successfully!"
 msgstr "Status erfolgreich gespeichert!"
 
@@ -78,11 +90,16 @@ msgstr "Status erfolgreich gespeichert!"
 msgid "Optimizing table..."
 msgstr "Tabelle wird optimiert..."
 
-#: includes/class-wsacsc-admin.php:127 includes/class-wsacsc-admin.php:189 includes/class-wsacsc-admin.php:191 includes/class-wsacsc-admin.php:197 includes/class-wsacsc-admin.php:199
+#: includes/class-wsacsc-admin.php:127
+#: includes/class-wsacsc-admin.php:189
+#: includes/class-wsacsc-admin.php:191
+#: includes/class-wsacsc-admin.php:197
+#: includes/class-wsacsc-admin.php:199
 msgid "Loading..."
 msgstr "Wird geladen..."
 
-#: includes/class-wsacsc-admin.php:128 includes/class-wsacsc-ajax.php:382
+#: includes/class-wsacsc-admin.php:128
+#: includes/class-wsacsc-ajax.php:401
 msgid "Table optimization failed."
 msgstr "Tabellenoptimierung fehlgeschlagen."
 
@@ -90,11 +107,13 @@ msgstr "Tabellenoptimierung fehlgeschlagen."
 msgid "Please fix the highlighted fields before saving."
 msgstr "Bitte korrigiere die markierten Felder vor dem Speichern."
 
-#: includes/class-wsacsc-admin.php:130 includes/class-wsacsc-admin.php:192
+#: includes/class-wsacsc-admin.php:130
+#: includes/class-wsacsc-admin.php:192
 msgid "Refresh actions table size"
 msgstr "Größe der Aktionstabelle aktualisieren"
 
-#: includes/class-wsacsc-admin.php:131 includes/class-wsacsc-admin.php:200
+#: includes/class-wsacsc-admin.php:131
+#: includes/class-wsacsc-admin.php:200
 msgid "Refresh logs table size"
 msgstr "Größe der Protokolltabelle aktualisieren"
 
@@ -156,7 +175,8 @@ msgstr "Aktuelle Tabellengrößen:"
 msgid "Actions table:"
 msgstr "Aktionstabelle:"
 
-#: includes/class-wsacsc-admin.php:190 includes/class-wsacsc-admin.php:198
+#: includes/class-wsacsc-admin.php:190
+#: includes/class-wsacsc-admin.php:198
 msgid "rows"
 msgstr "Zeilen"
 
@@ -248,11 +268,15 @@ msgstr "Dieses Plugin blendet keine Statusfilter auf der Action-Scheduler-Verwal
 msgid "Action Statuses"
 msgstr "Aktionsstatus"
 
-#: includes/class-wsacsc-admin.php:251 includes/class-wsacsc-admin.php:277
+#: includes/class-wsacsc-admin.php:251
+#: includes/class-wsacsc-admin.php:277
 msgid "Cleanup Schedule:"
 msgstr "Bereinigungszeitplan:"
 
-#: includes/class-wsacsc-admin.php:254 includes/class-wsacsc-admin.php:269 includes/class-wsacsc-admin.php:280 includes/class-wsacsc-admin.php:295
+#: includes/class-wsacsc-admin.php:254
+#: includes/class-wsacsc-admin.php:269
+#: includes/class-wsacsc-admin.php:280
+#: includes/class-wsacsc-admin.php:295
 msgid "days"
 msgstr "Tage"
 
@@ -260,7 +284,8 @@ msgstr "Tage"
 msgid "This plugin only: how often its WordPress cron job deletes old actions (empty or 0 = disabled, 1–365 days). When enabled, Action Scheduler’s built-in action cleanup is disabled. This is not the retention period."
 msgstr "Nur dieses Plugin: Wie oft sein WordPress-Cronjob alte Aktionen löscht (leer oder 0 = deaktiviert, 1–365 Tage). Wenn aktiviert, ist die eingebaute Aktionsbereinigung von Action Scheduler deaktiviert. Das ist nicht die Aufbewahrungsfrist."
 
-#: includes/class-wsacsc-admin.php:259 includes/class-wsacsc-admin.php:285
+#: includes/class-wsacsc-admin.php:259
+#: includes/class-wsacsc-admin.php:285
 msgid "Schedule Time:"
 msgstr "Zeitplan:"
 
@@ -268,7 +293,8 @@ msgstr "Zeitplan:"
 msgid "This plugin only: time of day for its action cleanup job (WordPress timezone)."
 msgstr "Nur dieses Plugin: Tageszeit für den Aktions-Bereinigungsjob (WordPress-Zeitzone)."
 
-#: includes/class-wsacsc-admin.php:266 includes/class-wsacsc-admin.php:292
+#: includes/class-wsacsc-admin.php:266
+#: includes/class-wsacsc-admin.php:292
 msgid "Retention Period:"
 msgstr "Aufbewahrungsfrist:"
 
@@ -304,81 +330,91 @@ msgstr "Powered by Winning Solutions"
 msgid "Another cleanup or optimization is already running. Please wait until it finishes."
 msgstr "Eine andere Bereinigung oder Optimierung läuft bereits. Bitte warte, bis sie abgeschlossen ist."
 
-#: includes/class-wsacsc-ajax.php:81 includes/class-wsacsc-ajax.php:96 includes/class-wsacsc-ajax.php:150 includes/class-wsacsc-ajax.php:209 includes/class-wsacsc-ajax.php:305 includes/class-wsacsc-ajax.php:329 includes/class-wsacsc-ajax.php:356 includes/class-wsacsc-ajax.php:404
+#: includes/class-wsacsc-ajax.php:81
+#: includes/class-wsacsc-ajax.php:96
+#: includes/class-wsacsc-ajax.php:169
+#: includes/class-wsacsc-ajax.php:228
+#: includes/class-wsacsc-ajax.php:324
+#: includes/class-wsacsc-ajax.php:348
+#: includes/class-wsacsc-ajax.php:375
+#: includes/class-wsacsc-ajax.php:423
 msgid "Insufficient permissions."
 msgstr "Unzureichende Berechtigungen."
 
-#: includes/class-wsacsc-ajax.php:112 includes/class-wsacsc-ajax.php:156
+#: includes/class-wsacsc-ajax.php:112
+#: includes/class-wsacsc-ajax.php:175
 msgid "Action Scheduler tables do not exist."
 msgstr "Die Action-Scheduler-Tabellen existieren nicht."
 
-#: includes/class-wsacsc-ajax.php:131
+#: includes/class-wsacsc-ajax.php:125
+#: includes/class-wsacsc-ajax.php:150
 msgid "An error occurred while clearing actions."
 msgstr "Beim Bereinigen der Aktionen ist ein Fehler aufgetreten."
 
-#: includes/class-wsacsc-ajax.php:190
+#: includes/class-wsacsc-ajax.php:209
 msgid "An error occurred while clearing logs."
 msgstr "Beim Bereinigen der Protokolle ist ein Fehler aufgetreten."
 
-#: includes/class-wsacsc-ajax.php:230
+#: includes/class-wsacsc-ajax.php:249
 msgid "Actions schedule interval must be empty or between 1 and 365 days."
 msgstr "Das Intervall für den Aktionszeitplan muss leer sein oder zwischen 1 und 365 Tagen liegen."
 
-#: includes/class-wsacsc-ajax.php:234
+#: includes/class-wsacsc-ajax.php:253
 msgid "Logs schedule interval must be empty or between 1 and 365 days."
 msgstr "Das Intervall für den Protokollzeitplan muss leer sein oder zwischen 1 und 365 Tagen liegen."
 
-#: includes/class-wsacsc-ajax.php:238
+#: includes/class-wsacsc-ajax.php:257
 msgid "Actions schedule time must be in HH:MM format."
 msgstr "Die Zeit für den Aktionszeitplan muss im Format HH:MM angegeben werden."
 
-#: includes/class-wsacsc-ajax.php:242
+#: includes/class-wsacsc-ajax.php:261
 msgid "Logs schedule time must be in HH:MM format."
 msgstr "Die Zeit für den Protokollzeitplan muss im Format HH:MM angegeben werden."
 
-#: includes/class-wsacsc-ajax.php:246
+#: includes/class-wsacsc-ajax.php:265
 msgid "Actions retention period is required and must be between 0 and 365 days."
 msgstr "Die Aufbewahrungsfrist für Aktionen ist erforderlich und muss zwischen 0 und 365 Tagen liegen."
 
-#: includes/class-wsacsc-ajax.php:250
+#: includes/class-wsacsc-ajax.php:269
 msgid "Logs retention period is required and must be between 0 and 365 days."
 msgstr "Die Aufbewahrungsfrist für Protokolle ist erforderlich und muss zwischen 0 und 365 Tagen liegen."
 
-#: includes/class-wsacsc-ajax.php:288
+#: includes/class-wsacsc-ajax.php:307
 msgid "Failed to save schedule. Please try again."
 msgstr "Der Zeitplan konnte nicht gespeichert werden. Bitte versuche es erneut."
 
-#: includes/class-wsacsc-ajax.php:292
+#: includes/class-wsacsc-ajax.php:311
 msgid "The settings were saved, but the cleanup schedule could not be updated yet. The plugin will retry automatically."
 msgstr "Die Einstellungen wurden gespeichert, aber der Bereinigungszeitplan konnte noch nicht aktualisiert werden. Das Plugin versucht es automatisch erneut."
 
-#: includes/class-wsacsc-ajax.php:336 includes/class-wsacsc-ajax.php:363
+#: includes/class-wsacsc-ajax.php:355
+#: includes/class-wsacsc-ajax.php:382
 msgid "Invalid table type."
 msgstr "Ungültiger Tabellentyp."
 
 #. translators: %s: table type (actions or logs).
-#: includes/class-wsacsc-ajax.php:390
+#: includes/class-wsacsc-ajax.php:409
 #, php-format
 msgid "%s table optimized successfully!"
 msgstr "%s-Tabelle erfolgreich optimiert!"
 
-#: includes/class-wsacsc-ajax.php:411
+#: includes/class-wsacsc-ajax.php:430
 msgid "Invalid cleanup ID."
 msgstr "Ungültige Bereinigungs-ID."
 
-#: includes/class-wsacsc-ajax.php:427
+#: includes/class-wsacsc-ajax.php:446
 msgid "Cleanup progress was lost or is continuing in the background. Refresh the page to check table sizes."
 msgstr "Der Bereinigungsfortschritt ging verloren oder die Bereinigung läuft im Hintergrund weiter. Lade die Seite neu, um die Tabellengrößen zu prüfen."
 
-#: includes/class-wsacsc-ajax.php:435
+#: includes/class-wsacsc-ajax.php:454
 msgid "Invalid cleanup progress data."
 msgstr "Ungültige Fortschrittsdaten der Bereinigung."
 
-#: includes/class-wsacsc-ajax.php:441
+#: includes/class-wsacsc-ajax.php:460
 msgid "An error occurred during cleanup."
 msgstr "Während der Bereinigung ist ein Fehler aufgetreten."
 
-#: includes/class-wsacsc-ajax.php:453
+#: includes/class-wsacsc-ajax.php:472
 msgid "Cleanup completed successfully!"
 msgstr "Bereinigung erfolgreich abgeschlossen!"
 

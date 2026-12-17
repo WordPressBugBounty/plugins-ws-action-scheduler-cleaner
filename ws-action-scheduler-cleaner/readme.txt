@@ -2,8 +2,8 @@
 Contributors: winningsolutions
 Donate link: https://www.winning-solutions.de
 Requires at least: 6.3
-Tested up to: 7.1
-Stable tag: 1.3.2
+Tested up to: 7.2
+Stable tag: 1.3.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -34,7 +34,7 @@ WS Action Scheduler Cleaner is an essential tool for any WordPress site using pl
 
 == Installation ==
 
-1. Upload the `action-scheduler-cleaner` folder to the `/wp-content/plugins/` directory
+1. Upload the `ws-action-scheduler-cleaner` folder to the `/wp-content/plugins/` directory
 2. Activate the plugin through the 'Plugins' menu in WordPress
 3. Navigate to Tools > Action Scheduler Cleaner to access the interface.
 
@@ -79,6 +79,12 @@ For best results, we recommend setting up an automatic clearing schedule to main
 1. The plugin's user interface.
 
 == Changelog ==
+
+= 2026-12-17: 1.3.3 =
+* Tested with WordPress 7.2.
+* Improved: Translations also ship as PHP files (`.l10n.php`). WordPress 6.5 and newer load them faster and with less memory. Older versions keep using the MO files.
+* Improved: The admin script no longer uses jQuery event shorthands that jQuery Migrate reports as deprecated. This prepares the plugin for jQuery 4.
+* Removed: Unused PHP files left over from earlier versions.
 
 = 2026-11-10: 1.3.2 =
 * Fixed: With a cleanup schedule turned on, Action Scheduler deleted all finished actions at once. It now keeps them for your retention period.
@@ -147,6 +153,9 @@ For best results, we recommend setting up an automatic clearing schedule to main
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.3.3 =
+* Compatibility release for WordPress 7.2 and the coming jQuery 4 update, with faster translation loading on WordPress 6.5 and newer.
 
 = 1.3.2 =
 * Fixes early deletion of finished actions when a cleanup schedule is turned on. Recommended for all users.
